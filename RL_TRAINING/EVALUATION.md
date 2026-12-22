@@ -37,7 +37,7 @@ Setup: 20 random worlds (seeds 0-19, identical for every policy), 3,000 simulati
   -161 (100k steps) to -37 (final) against -169 for random, yet victims found did not improve. The reward
   adds `0.1 x (cells visited so far)` on every step, plus a constant altitude penalty measured against 10 m
   while the drone holds 2 m, and has no boundary term, so it can rise without the drone searching better.
-  This is the likely cause, not something I tested by retraining.
+  Retraining with a corrected reward helped but was not enough (see Reward v2).
 - **Victims are never far from the start.** The code places each victim at `(x/5, y/5)` of the 100 m area, so
   all of them sit within 10 m of the start. That is why standing still finds 23% of them and a sweep finds 96%
   with only 28% of the cells covered. `SearchDroneEnv(victim_scale=1.0)` spreads them over the whole arena;
