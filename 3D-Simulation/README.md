@@ -38,11 +38,13 @@ A distributed system where 3 drones work together to search for humans across a 
 ### 1. Start the Server (Laptop 4 - Admin)
 
 ```bash
-cd Drone-UI
+cd 3D-Simulation
 python multi_drone_server.py
 ```
 
 The server will start on `ws://0.0.0.0:8765` and be accessible from all laptops on the LAN.
+
+Note: `backend.py` in this folder is a separate demo WebSocket server on `localhost:8765`, the same port as `multi_drone_server.py`. Do not run both at once.
 
 ### 2. Start Drone Clients (Laptops 1, 2, 3)
 
@@ -174,7 +176,7 @@ http://localhost:3000/admin_dashboard.html?server=localhost
 - **Region Management**: Assigns and manages drone regions
 - **State Broadcasting**: Sends updates to all connected clients
 
-### Client (multi_drone_client.js)
+### Client (index.js, loaded by multi_drone_client.html)
 - **WebSocket Client**: Connects to server and maintains connection
 - **Region Awareness**: Only spawns humans in assigned region
 - **Position Reporting**: Sends position updates every 100ms

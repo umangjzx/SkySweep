@@ -84,7 +84,7 @@ This project implements an autonomous multi-drone system for search and rescue o
 
 ![Multi Drone Training](https://github.com/NCJ-Hackademia/35-MAHAKUMBH/blob/main/RL_TRAINING/assets/multi.png)
 
-- A **real-time drone UI** for monitoring and controlling drones
+- Browser-based **drone simulation views** (`3D-Simulation`) and two React dashboards (`Drone-Recognition-Dashboard`, `RL_Training_FrontendReport`)
 - **Reinforcement learning** models to optimize drone search efficiency
 - **Simulation-based training** with PyBullet for drone behavior learning
 - **Autonomous victim detection** and rescue path optimization
@@ -138,28 +138,32 @@ flowchart LR
 - **Four-drone variant and mission email monitor:** `RL_TRAINING/fourDrones_final.py`.
 - **Multi-drone WebSocket server (port 8765), browser clients, admin view:** `3D-Simulation/multi_drone_server.py`, `multi_drone_client.html`, `index.js`, `admin_dashboard.html`.
 - **Alert email (credentials from environment variables, see `.env.example`):** `3D-Simulation/human_detection_email.py`.
-- **React dashboards:** `Drone-Recognition-Dashboard/src/App.jsx` and `RL_Training_FrontendReport/src/dash.js`. Neither opens a WebSocket or fetches from the server in the current code.
+- **React dashboards:** `Drone-Recognition-Dashboard/src/App.jsx` and `RL_Training_FrontendReport/src/dash.js`. Neither opens a WebSocket or fetches from the server in the current code; they are not connected to the simulation or the RL training run. `RL_Training_FrontendReport` generates its training data in the browser.
+- **Two WebSocket servers, same port:** `3D-Simulation/backend.py` is a separate demo WebSocket server on `localhost:8765`, and `3D-Simulation/multi_drone_server.py` listens on the same port 8765. Do not run both at once.
 
 ## 🔍 Key Features
 
 - **Autonomous Drone Operations**: Drones navigate and search independently
 - **Multi-sensor Integration**: Uses position, IMU, and FOV data
 - **Victim Detection & Rescue Planning**: AI-driven decision-making for optimal rescue routes
-- **Real-time UI Dashboard**: Monitor drone behavior and RL training
+- **Dashboards**: React dashboards for drone recognition and RL training metrics (standalone; see Architecture above)
 - **Reinforcement Learning**: PPO-based training for optimized navigation
 
 ![RL Dashboard](https://github.com/NCJ-Hackademia/35-MAHAKUMBH/blob/main/RL_TRAINING/assets/frontend.png)
 
 ## 👩‍💻 System Components
 
-### 1. **Drone UI**
-A React and Vite-powered dashboard for real-time visualization and control.
+### 1. **Drone-Recognition-Dashboard**
+A React and Vite dashboard (standalone; it does not connect to a server).
 
-### 2. **Backend (Drone-UI)**
-A Python-based backend for processing drone input and managing communication.
+### 2. **3D-Simulation**
+A Three.js browser simulation with a Python WebSocket server (`multi_drone_server.py`) for multi-drone coordination, plus a separate demo server (`backend.py`).
 
-### 3. **Reinforcement Learning Module (Drone-RL-Processing)**
+### 3. **RL_TRAINING**
 Trains drones using PPO with PyBullet simulation.
+
+### 4. **RL_Training_FrontendReport**
+A React dashboard for RL training metrics; its data is generated in the browser, not read from the training run.
 
 ---
 
@@ -171,16 +175,16 @@ git clone https://github.com/NCJ-Hackademia/35-MAHAKUMBH.git
 cd 35-MAHAKUMBH
 ```
 
-### 2. Backend Setup (Drone-UI)
+### 2. Backend Setup (3D-Simulation)
 ```bash
 cd 3D-Simulation
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements_multi_drone.txt
-python backend.py
+python backend.py   # standalone demo WebSocket server on localhost:8765 (the multi-drone server, multi_drone_server.py, uses the same port - do not run both)
 ```
 
-### 3. Frontend Setup (Drone-Dashboard-Frontend)
+### 3. Frontend Setup (Drone-Recognition-Dashboard)
 ```bash
 cd ../Drone-Recognition-Dashboard
 npm install
