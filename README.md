@@ -1,14 +1,10 @@
-<p align="center">
-  <img src="https://github.com/NCJ-Hackademia/Assets/blob/main/Hackademia-Logo%20(1).png?raw=true" alt="Hackademia Logo" height="70">
-</p>
-
 # SkySweep
 
 A PyBullet search-and-rescue drone simulation with a PPO training setup, a multi-drone WebSocket server, browser views and an evaluation harness.
 
 ## What this is and its status
 
-SkySweep started as the Hackademia 2025 hackathon entry of team MAHAKUMBH. It contains a single-drone Gym environment (`SearchDroneEnv`) trained with PPO (Stable-Baselines3), a four-drone variant, a Three.js browser simulation talking to a Python WebSocket server, two React dashboards, and an env-configured alert email.
+SkySweep contains a single-drone Gym environment (`SearchDroneEnv`) trained with PPO (Stable-Baselines3), a four-drone variant, a Three.js browser simulation talking to a Python WebSocket server, two React dashboards, and an env-configured alert email.
 
 **The trained PPO policy does not beat a simple sweep, and in the training setup it does not beat random actions either.** The scripted lawnmower baseline finds far more victims. The policy was not retrained after this was measured; the likely cause is the reward (see Known limitations). The people-detection backend cannot run from this repo because its model files are not included.
 
@@ -31,9 +27,7 @@ In every episode, every PPO checkpoint ended outside the +/-50 m arena (`left_ar
 
 ## Architecture
 
-The diagram below is derived from the code as it is today. The original hackathon flowchart is kept for reference:
-
-![Original hackathon flowchart](RL_TRAINING/assets/flowchart.jpeg)
+The diagram below is derived from the code as it is today.
 
 ```mermaid
 flowchart LR
@@ -139,11 +133,6 @@ With none set, alerts are printed and nothing is sent. The browser client `3D-Si
 - The detection test is distance only; `fov_angle` is set but not used.
 - `3D-Simulation/backend.py` needs `image.pt`, `thermal.pt` and `screaming_detector_gpu.pth`, which are not in the repo, so detection cannot run.
 - Email alerts were never sent to a real mailbox.
+- Earlier versions of this code contained a hard-coded mail app password. It was removed here and read from environment variables instead; treat the old one as compromised and revoke it.
 - The dashboards are not connected to the server or to training.
 - On Windows consoles using cp1252, alert emojis raise `UnicodeEncodeError`; set `PYTHONIOENCODING=utf-8`.
-
-## Origin and credits
-
-This began as the Hackademia 2025 (National College Jayanagar) team entry **MAHAKUMBH**, captain [@prakharjain1509](https://github.com/prakharjain1509), original repository `NCJ-Hackademia/35-MAHAKUMBH`. Hackathon assets are hosted in [NCJ-Hackademia/Assets](https://github.com/NCJ-Hackademia/Assets). The environment, simulation, servers and dashboards are the team's work.
-
-Changes since the hackathon version: added the evaluation harness with baselines, `rl_utils.load_policy`, the 9 pytest tests and `EVALUATION.md`; fixed asset paths and a syntax error in `fourDrones_final.py`; removed hard-coded mail credentials in favour of environment variables. The old app password is still in the original zip and in the team's public history; it should be revoked.
