@@ -57,8 +57,17 @@ class CustomFeatureExtractor(BaseFeaturesExtractor):
 class SearchDroneEnv(gym.Env):
     metadata = {'render.modes': ['human']}
     
-    def __init__(self, render=True, victim_scale=0.2):
+    def __init__(self, render=True, victim_scale=0.2, reward_mode="legacy", max_steps=None, terminate_out_of_arena=False):
+        """reward_mode: "legacy" is the original reward (kept so the saved checkpoints and their evaluation are unchanged);
+        "v2" pays only for NEWLY visited cells and newly found victims, penalises leaving the arena and drops the
+        altitude term that compared against 10 m while the drone is held at 2 m. See EVALUATION.md.
+        terminate_out_of_arena ends an episode once the drone is more than 10 m outside the search area (training only)."""
         super(SearchDroneEnv, self).__init__()
+        if reward_mode not in ("legacy", "v2"):
+            raise ValueError("reward_mode must be 'legacy' or 'v2'")
+        self.reward_mode = reward_mode
+        self.terminate_out_of_arena = terminate_out_of_arena
+        self._last_cells = 0
         self.render_mode = render
         # Victims are placed at (x, y) * victim_scale. The original code hard-coded 1/5, which puts
         # every victim within +/-10 m of the start although the search area is +/-50 m. 0.2 keeps
@@ -68,7 +77,7 @@ class SearchDroneEnv(gym.Env):
         self.grid_size = 5  # meters per grid cell
         self.fov_radius = 5  # detection radius
         self.fov_angle = 120  # degrees
-        self.max_steps = 50000  # Increased from 2000 to 5000
+        self.max_steps = max_steps if max_steps is not None else 50000
         self.fixed_height = 2.0
         self.duck_scale = 3.0
 
@@ -96,6 +105,12 @@ class SearchDroneEnv(gym.Env):
         self.victims = []
         self.visited_cells = set()
         self.current_step = 0
+
+    def seed(self, seed=None):
+        """Old-gym seeding hook (used by SB3 vector envs through shimmy). Victim placement uses numpy's global RNG."""
+        if seed is not None:
+            np.random.seed(seed)
+        return [seed]
 
     def _get_grid_size(self):
         return int((self.search_area[1]-self.search_area[0])/self.grid_size)
@@ -147,6 +162,7 @@ class SearchDroneEnv(gym.Env):
         
         # Reset tracking
         self.visited_cells = set()
+        self._last_cells = 0
         self.current_step = 0
         
         return self._get_obs()
@@ -205,8 +221,10 @@ class SearchDroneEnv(gym.Env):
         p.stepSimulation()
         # Update FOV visualization
         obs = self._get_obs()
-        reward = self._calculate_reward()
+        reward = self._calculate_reward_v2() if self.reward_mode == "v2" else self._calculate_reward()
         done = self.current_step >= self.max_steps
+        if self.terminate_out_of_arena and self._outside_by() > 10.0:
+            done = True
         self.current_step += 1
         
         return obs, reward, done, {}
@@ -245,6 +263,41 @@ class SearchDroneEnv(gym.Env):
             'imu': np.concatenate([orn, ang_vel]).astype(np.float32),
             'coverage_map': coverage_map
         }
+
+    def _outside_by(self):
+        """Metres by which the drone is outside the search area (0 when inside)."""
+        pos = p.getBasePositionAndOrientation(self.drone)[0]
+        dx = max(self.search_area[0] - pos[0], 0.0, pos[0] - self.search_area[1])
+        dy = max(self.search_area[2] - pos[1], 0.0, pos[1] - self.search_area[3])
+        return float(max(dx, dy))
+
+    def _calculate_reward_v2(self):
+        reward = 0.0
+        pos, orn = p.getBasePositionAndOrientation(self.drone)
+
+        # Pay for cells visited for the first time, not for the running total every step.
+        new_cells = len(self.visited_cells) - self._last_cells
+        self._last_cells = len(self.visited_cells)
+        reward += 0.3 * new_cells
+
+        # Newly found victims (the real objective).
+        for victim in self.victims:
+            if not victim['found']:
+                if np.hypot(victim['pos'][0] - pos[0], victim['pos'][1] - pos[1]) < self.fov_radius:
+                    reward += 10.0
+                    victim['found'] = True
+                    p.changeVisualShape(victim['body_id'], -1, rgbaColor=[0, 1, 0, 0.7])
+
+        # Stay inside the search area: small penalty per step outside, larger when far outside.
+        out = self._outside_by()
+        if out > 0:
+            reward -= 0.1 + 0.05 * out
+        if self.terminate_out_of_arena and out > 10.0:
+            reward -= 5.0
+
+        euler = p.getEulerFromQuaternion(orn)
+        reward -= 0.1 * (abs(euler[0]) + abs(euler[1]))
+        return reward
 
     def _calculate_reward(self):
         reward = 0.0

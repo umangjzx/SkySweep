@@ -6,7 +6,7 @@ A PyBullet search-and-rescue drone simulation with a PPO training setup, a multi
 
 SkySweep contains a single-drone Gym environment (`SearchDroneEnv`) trained with PPO (Stable-Baselines3), a four-drone variant, a Three.js browser simulation talking to a Python WebSocket server, two React dashboards, and an env-configured alert email.
 
-**The trained PPO policy does not beat a simple sweep, and in the training setup it does not beat random actions either.** The scripted lawnmower baseline finds far more victims. The policy was not retrained after this was measured; the likely cause is the reward (see Known limitations). The people-detection backend cannot run from this repo because its model files are not included.
+**No trained PPO policy beats a simple sweep.** Retraining with a corrected reward (v2) raised the share of victims found across the arena from 0.06 to 0.26, still well short of the scripted lawnmower's 0.50, and the policy still flies out of the arena. The people-detection backend cannot run from this repo because its model files are not included.
 
 ## Results
 
@@ -20,8 +20,9 @@ SkySweep contains a single-drone Gym environment (`SearchDroneEnv`) trained with
 | PPO, 100k steps | 0.37 [0.31, 0.43] | 0.06 [0.02, 0.10] |
 | PPO, 500k steps | 0.44 [0.37, 0.52] | 0.05 [0.02, 0.08] |
 | PPO, final | 0.43 [0.35, 0.51] | 0.06 [0.03, 0.09] |
+| PPO, v2 reward (2M steps) | 0.47 [0.39, 0.56] | 0.26 [0.20, 0.31] |
 
-In every episode, every PPO checkpoint ended outside the +/-50 m arena (`left_arena_rate` = 1.0).
+In every evaluated episode, every PPO policy, v2 included, ended outside the +/-50 m arena (`left_arena_rate` = 1.0). See `RL_TRAINING/EVALUATION.md`.
 
 ![Multi Drone Training](RL_TRAINING/assets/multi.png)
 
@@ -87,7 +88,7 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python -m pytest tests -q        # 9 tests
+python -m pytest tests -q        # 12 tests
 python evaluate.py               # victims near the start (training distribution)
 python evaluate.py --victim-scale 1.0 --out results/eval_full_arena.json   # victims over the whole arena
 ```
@@ -126,9 +127,9 @@ With none set, alerts are printed and nothing is sent. The browser client `3D-Si
 
 ## Known limitations
 
-- The PPO policy is worse than random actions in the training setup and no better across the full arena; a scripted sweep beats it.
-- Every PPO checkpoint leaves the +/-50 m arena in 100% of episodes; nothing in the reward keeps it inside.
-- The reward is misaligned: it adds `0.1 x (cells visited so far)` every step, so it can rise without better searching. This is the likely cause per `EVALUATION.md`, not tested by retraining.
+- No PPO policy beats the scripted sweep. The original one is worse than random in its training setup; v2 is better across the full arena but not near the start.
+- Every PPO policy leaves the +/-50 m arena in 100% of episodes. v2 penalises this in training, which was not enough.
+- The original reward is misaligned: it adds `0.1 x (cells visited so far)` every step. `reward_mode="v2"` fixes that and is used by `train_v2.py`.
 - Training victims are placed within about 10 m of the start (`victim_scale=0.2`), so the training-distribution numbers are optimistic. A 3000-step budget is too short for a full-arena sweep, so 0.50 is a lower bound.
 - The detection test is distance only; `fov_angle` is set but not used.
 - `3D-Simulation/backend.py` needs `image.pt`, `thermal.pt` and `screaming_detector_gpu.pth`, which are not in the repo, so detection cannot run.
