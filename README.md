@@ -89,6 +89,57 @@ This project implements an autonomous multi-drone system for search and rescue o
 - **Simulation-based training** with PyBullet for drone behavior learning
 - **Autonomous victim detection** and rescue path optimization
 
+## Architecture (code-level view)
+
+The diagram below is derived from the code as it is today (the flowchart image above is the original hackathon version).
+
+```mermaid
+flowchart LR
+    subgraph rl["RL_TRAINING (PyBullet + Stable-Baselines3)"]
+        env["SearchDroneEnv<br/>singleDrone_final.py"]
+        ppo["PPO train()<br/>CustomFeatureExtractor"]
+        ckpt[("drone_models/*.zip<br/>PPO checkpoints")]
+        logs[("drone_logs/<br/>TensorBoard")]
+        utils["rl_utils.load_policy"]
+        evalpy["evaluate.py<br/>Stationary, Random,<br/>Lawnmower, Trained"]
+        evalres[("results/eval.json")]
+        multi["MultiDroneEnv + DroneSwarm<br/>fourDrones_final.py"]
+        env --> ppo
+        ppo --> ckpt
+        ppo --> logs
+        ckpt --> utils
+        utils --> evalpy
+        env --> evalpy
+        evalpy --> evalres
+    end
+    subgraph sim["3D-Simulation"]
+        client["Drone browser clients<br/>multi_drone_client.html + index.js<br/>(Three.js)"]
+        server["multi_drone_server.py<br/>WebSocket hub, port 8765"]
+        admin["admin_dashboard.html<br/>world map and discovery log"]
+        mailer["human_detection_email.py<br/>HumanDetectionEmailer"]
+        backend["backend.py<br/>standalone WS demo, localhost 8765<br/>YOLO and audio on test_data"]
+        client -->|"register, pos"| server
+        server -->|"init, positions, humans_detected"| client
+        server -->|"world state"| admin
+        server -->|"on human in FOV"| mailer
+    end
+    smtp["SMTP server"]
+    env_vars[".env: DRONE_EMAIL_*"]
+    react1["Drone-Recognition-Dashboard<br/>React + Vite"]
+    react2["RL_Training_FrontendReport<br/>React training dashboard"]
+    mailer --> smtp
+    multi --> smtp
+    env_vars -.-> mailer
+    env_vars -.-> multi
+```
+
+- **PyBullet env / PPO / checkpoints:** `RL_TRAINING/singleDrone_final.py` (`SearchDroneEnv`, `train()`), `RL_TRAINING/drone_models/`, `RL_TRAINING/drone_logs/`.
+- **Evaluation and baselines:** `RL_TRAINING/evaluate.py`, `RL_TRAINING/rl_utils.py`, `RL_TRAINING/results/eval.json`.
+- **Four-drone variant and mission email monitor:** `RL_TRAINING/fourDrones_final.py`.
+- **Multi-drone WebSocket server (port 8765), browser clients, admin view:** `3D-Simulation/multi_drone_server.py`, `multi_drone_client.html`, `index.js`, `admin_dashboard.html`.
+- **Alert email (credentials from environment variables, see `.env.example`):** `3D-Simulation/human_detection_email.py`.
+- **React dashboards:** `Drone-Recognition-Dashboard/src/App.jsx` and `RL_Training_FrontendReport/src/dash.js`. Neither opens a WebSocket or fetches from the server in the current code.
+
 ## 🔍 Key Features
 
 - **Autonomous Drone Operations**: Drones navigate and search independently
