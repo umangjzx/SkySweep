@@ -105,3 +105,33 @@ def test_no_credentials_in_source():
             if f.endswith((".py", ".js", ".jsx", ".json", ".md", ".html", ".txt")) and f != ".env.example":
                 text = open(os.path.join(base, f), encoding="utf-8", errors="ignore").read()
                 assert not any(b.search(text) for b in banned), f
+
+
+def test_reward_mode_is_validated():
+    with pytest.raises(ValueError):
+        m.SearchDroneEnv(render=False, reward_mode="v3")
+
+
+def test_v2_pays_for_a_visited_cell_only_once():
+    e = m.SearchDroneEnv(render=False, reward_mode="v2")
+    try:
+        np.random.seed(0)
+        e.reset()
+        e.victims = []
+        _, first, _, _ = e.step(np.zeros(3))
+        _, second, _, _ = e.step(np.zeros(3))
+        assert first > 0.2  # the starting cell is new
+        assert second < 0.1  # hovering in the same cell earns nothing more
+    finally:
+        e.close()
+
+
+def test_v2_ends_the_episode_far_outside_the_arena():
+    e = m.SearchDroneEnv(render=False, reward_mode="v2", terminate_out_of_arena=True)
+    try:
+        e.reset()
+        m.p.resetBasePositionAndOrientation(e.drone, [70, 0, 2], [0, 0, 0, 1])
+        _, reward, done, _ = e.step(np.zeros(3))
+        assert done and reward < -5
+    finally:
+        e.close()

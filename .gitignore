@@ -15,3 +15,4 @@ RL_TRAINING/drone_models/search_drone_700000_steps.zip
 RL_TRAINING/drone_models/search_drone_800000_steps.zip
 RL_TRAINING/drone_models/search_drone_900000_steps.zip
 results/**/*.tmp
+RL_TRAINING/drone_models/*_ckpt_*
