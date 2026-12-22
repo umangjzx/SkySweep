@@ -1,0 +1,9 @@
+# Tested with Python 3.12 (checkpoints were saved under 3.13; see rl_utils.py)
+gym==0.26.2
+numpy>=2.0,<3
+pybullet==3.2.7
+stable-baselines3==2.9.2
+shimmy>=2.0
+torch>=2.5
+tensorboard>=2.17
+pytest>=8

@@ -1,0 +1,1566 @@
+{
+ "config": {
+  "episodes": 20,
+  "steps": 3000,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ]
+ },
+ "policies": {
+  "stationary": {
+   "summary": {
+    "episodes": 20,
+    "found_frac_mean": 0.22857142857142856,
+    "found_frac_ci95": [
+     0.17162450396825396,
+     0.28691468253968244
+    ],
+    "all_found_rate": 0.0,
+    "median_steps_to_all": null,
+    "coverage_mean": 0.0025000000000000005,
+    "left_arena_rate": 0.0
+   },
+   "episodes": [
+    {
+     "victims": 7,
+     "found": 2,
+     "found_frac": 0.2857142857142857,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 2,
+     "found_frac": 0.25,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 2,
+     "found_frac": 0.2857142857142857,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 0,
+     "found_frac": 0.0,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 1,
+     "found_frac": 0.1111111111111111,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 4,
+     "found_frac": 0.4444444444444444,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 2,
+     "found_frac": 0.2222222222222222,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 2,
+     "found_frac": 0.2857142857142857,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 3,
+     "found_frac": 0.42857142857142855,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 3,
+     "found_frac": 0.3333333333333333,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 1,
+     "found_frac": 0.125,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 1,
+     "found_frac": 0.125,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 1,
+     "found_frac": 0.1111111111111111,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 3,
+     "found_frac": 0.3333333333333333,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 2,
+     "found_frac": 0.2857142857142857,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 0,
+     "found_frac": 0.0,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 1,
+     "found_frac": 0.125,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 2,
+     "found_frac": 0.25,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 4,
+     "found_frac": 0.4444444444444444,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 1,
+     "found_frac": 0.125,
+     "all_found_step": null,
+     "coverage": 0.0025,
+     "final_xy": [
+      0.0,
+      0.0
+     ],
+     "left_arena": false
+    }
+   ]
+  },
+  "random": {
+   "summary": {
+    "episodes": 20,
+    "found_frac_mean": 0.5636904761904762,
+    "found_frac_ci95": [
+     0.4885615079365079,
+     0.6402852182539682
+    ],
+    "all_found_rate": 0.0,
+    "median_steps_to_all": null,
+    "coverage_mean": 0.019000000000000003,
+    "left_arena_rate": 0.0
+   },
+   "episodes": [
+    {
+     "victims": 7,
+     "found": 5,
+     "found_frac": 0.7142857142857143,
+     "all_found_step": null,
+     "coverage": 0.0175,
+     "final_xy": [
+      -8.9321870803833,
+      7.465170383453369
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 5,
+     "found_frac": 0.625,
+     "all_found_step": null,
+     "coverage": 0.03,
+     "final_xy": [
+      7.995129108428955,
+      12.622089385986328
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 5,
+     "found_frac": 0.7142857142857143,
+     "all_found_step": null,
+     "coverage": 0.0125,
+     "final_xy": [
+      4.564948081970215,
+      -1.321727991104126
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 5,
+     "found_frac": 0.5555555555555556,
+     "all_found_step": null,
+     "coverage": 0.0175,
+     "final_xy": [
+      9.296073913574219,
+      -1.1562806367874146
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 4,
+     "found_frac": 0.4444444444444444,
+     "all_found_step": null,
+     "coverage": 0.025,
+     "final_xy": [
+      -5.024050235748291,
+      7.996809959411621
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 6,
+     "found_frac": 0.6666666666666666,
+     "all_found_step": null,
+     "coverage": 0.0175,
+     "final_xy": [
+      6.11638879776001,
+      7.180131912231445
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 3,
+     "found_frac": 0.3333333333333333,
+     "all_found_step": null,
+     "coverage": 0.0125,
+     "final_xy": [
+      0.21629148721694946,
+      -0.35630515217781067
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 6,
+     "found_frac": 0.8571428571428571,
+     "all_found_step": null,
+     "coverage": 0.025,
+     "final_xy": [
+      -6.701385498046875,
+      6.962733745574951
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 5,
+     "found_frac": 0.7142857142857143,
+     "all_found_step": null,
+     "coverage": 0.0275,
+     "final_xy": [
+      -15.55031681060791,
+      6.218487739562988
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 6,
+     "found_frac": 0.6666666666666666,
+     "all_found_step": null,
+     "coverage": 0.015,
+     "final_xy": [
+      -2.1168999671936035,
+      6.4957661628723145
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 3,
+     "found_frac": 0.375,
+     "all_found_step": null,
+     "coverage": 0.02,
+     "final_xy": [
+      -10.321125984191895,
+      0.983065664768219
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 3,
+     "found_frac": 0.375,
+     "all_found_step": null,
+     "coverage": 0.0175,
+     "final_xy": [
+      0.4178132712841034,
+      -0.6702320575714111
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 4,
+     "found_frac": 0.4444444444444444,
+     "all_found_step": null,
+     "coverage": 0.0225,
+     "final_xy": [
+      -13.365951538085938,
+      3.4615912437438965
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 8,
+     "found_frac": 0.8888888888888888,
+     "all_found_step": null,
+     "coverage": 0.0225,
+     "final_xy": [
+      5.017803192138672,
+      4.6852898597717285
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 4,
+     "found_frac": 0.5714285714285714,
+     "all_found_step": null,
+     "coverage": 0.0225,
+     "final_xy": [
+      -17.404760360717773,
+      -3.8203227519989014
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 2,
+     "found_frac": 0.2857142857142857,
+     "all_found_step": null,
+     "coverage": 0.01,
+     "final_xy": [
+      -0.2502608001232147,
+      3.8622753620147705
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 3,
+     "found_frac": 0.375,
+     "all_found_step": null,
+     "coverage": 0.015,
+     "final_xy": [
+      -7.022735118865967,
+      5.621753692626953
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 4,
+     "found_frac": 0.5,
+     "all_found_step": null,
+     "coverage": 0.01,
+     "final_xy": [
+      -1.8390735387802124,
+      -9.223319053649902
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 6,
+     "found_frac": 0.6666666666666666,
+     "all_found_step": null,
+     "coverage": 0.02,
+     "final_xy": [
+      0.5482479929924011,
+      -0.061956748366355896
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 4,
+     "found_frac": 0.5,
+     "all_found_step": null,
+     "coverage": 0.02,
+     "final_xy": [
+      -1.9840644598007202,
+      -5.9932427406311035
+     ],
+     "left_arena": false
+    }
+   ]
+  },
+  "lawnmower": {
+   "summary": {
+    "episodes": 20,
+    "found_frac_mean": 0.9627976190476192,
+    "found_frac_ci95": [
+     0.936500496031746,
+     0.9873015873015873
+    ],
+    "all_found_rate": 0.7,
+    "median_steps_to_all": 2910.5,
+    "coverage_mean": 0.2800000000000001,
+    "left_arena_rate": 0.0
+   },
+   "episodes": [
+    {
+     "victims": 7,
+     "found": 7,
+     "found_frac": 1.0,
+     "all_found_step": 2883,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 7,
+     "found_frac": 0.875,
+     "all_found_step": null,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 7,
+     "found_frac": 1.0,
+     "all_found_step": 2910,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 8,
+     "found_frac": 0.8888888888888888,
+     "all_found_step": null,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 9,
+     "found_frac": 1.0,
+     "all_found_step": 2923,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 9,
+     "found_frac": 1.0,
+     "all_found_step": 2908,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 9,
+     "found_frac": 1.0,
+     "all_found_step": 2873,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 6,
+     "found_frac": 0.8571428571428571,
+     "all_found_step": null,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 7,
+     "found_frac": 1.0,
+     "all_found_step": 2866,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 9,
+     "found_frac": 1.0,
+     "all_found_step": 2922,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 8,
+     "found_frac": 1.0,
+     "all_found_step": 2892,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 8,
+     "found_frac": 1.0,
+     "all_found_step": 2915,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 9,
+     "found_frac": 1.0,
+     "all_found_step": 2911,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 8,
+     "found_frac": 0.8888888888888888,
+     "all_found_step": null,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 7,
+     "found_frac": 1.0,
+     "all_found_step": 2918,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 7,
+     "found": 6,
+     "found_frac": 0.8571428571428571,
+     "all_found_step": null,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 8,
+     "found_frac": 1.0,
+     "all_found_step": 2905,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 8,
+     "found_frac": 1.0,
+     "all_found_step": 2916,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 9,
+     "found": 8,
+     "found_frac": 0.8888888888888888,
+     "all_found_step": null,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    },
+    {
+     "victims": 8,
+     "found": 8,
+     "found_frac": 1.0,
+     "all_found_step": 2913,
+     "coverage": 0.28,
+     "final_xy": [
+      -22.007654190063477,
+      4.75539493560791
+     ],
+     "left_arena": false
+    }
+   ]
+  },
+  "ppo:search_drone_100000_steps": {
+   "summary": {
+    "episodes": 20,
+    "found_frac_mean": 0.36765873015873013,
+    "found_frac_ci95": [
+     0.30892857142857144,
+     0.42579861111111106
+    ],
+    "all_found_rate": 0.0,
+    "median_steps_to_all": null,
+    "coverage_mean": 0.03500000000000001,
+    "left_arena_rate": 1.0
+   },
+   "episodes": [
+    {
+     "victims": 7,
+     "found": 3,
+     "found_frac": 0.42857142857142855,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 2,
+     "found_frac": 0.25,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 4,
+     "found_frac": 0.5714285714285714,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 0,
+     "found_frac": 0.0,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 4,
+     "found_frac": 0.4444444444444444,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 5,
+     "found_frac": 0.5555555555555556,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 3,
+     "found_frac": 0.3333333333333333,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 4,
+     "found_frac": 0.5714285714285714,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 3,
+     "found_frac": 0.42857142857142855,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 3,
+     "found_frac": 0.3333333333333333,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 2,
+     "found_frac": 0.25,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 3,
+     "found_frac": 0.375,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 3,
+     "found_frac": 0.3333333333333333,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 4,
+     "found_frac": 0.4444444444444444,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 3,
+     "found_frac": 0.42857142857142855,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 2,
+     "found_frac": 0.2857142857142857,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 2,
+     "found_frac": 0.25,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 2,
+     "found_frac": 0.25,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 4,
+     "found_frac": 0.4444444444444444,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 3,
+     "found_frac": 0.375,
+     "all_found_step": null,
+     "coverage": 0.035,
+     "final_xy": [
+      127.13471221923828,
+      67.36489868164062
+     ],
+     "left_arena": true
+    }
+   ]
+  },
+  "ppo:search_drone_500000_steps": {
+   "summary": {
+    "episodes": 20,
+    "found_frac_mean": 0.44186507936507946,
+    "found_frac_ci95": [
+     0.37003720238095233,
+     0.5178571428571428
+    ],
+    "all_found_rate": 0.0,
+    "median_steps_to_all": null,
+    "coverage_mean": 0.0475,
+    "left_arena_rate": 1.0
+   },
+   "episodes": [
+    {
+     "victims": 7,
+     "found": 5,
+     "found_frac": 0.7142857142857143,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 4,
+     "found_frac": 0.5,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 3,
+     "found_frac": 0.42857142857142855,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 1,
+     "found_frac": 0.1111111111111111,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 3,
+     "found_frac": 0.3333333333333333,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 5,
+     "found_frac": 0.5555555555555556,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 4,
+     "found_frac": 0.4444444444444444,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 4,
+     "found_frac": 0.5714285714285714,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 5,
+     "found_frac": 0.7142857142857143,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 4,
+     "found_frac": 0.4444444444444444,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 2,
+     "found_frac": 0.25,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 4,
+     "found_frac": 0.5,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 2,
+     "found_frac": 0.2222222222222222,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 7,
+     "found_frac": 0.7777777777777778,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 3,
+     "found_frac": 0.42857142857142855,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 2,
+     "found_frac": 0.2857142857142857,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 3,
+     "found_frac": 0.375,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 2,
+     "found_frac": 0.25,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 5,
+     "found_frac": 0.5555555555555556,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 3,
+     "found_frac": 0.375,
+     "all_found_step": null,
+     "coverage": 0.0475,
+     "final_xy": [
+      292.7633056640625,
+      193.31932067871094
+     ],
+     "left_arena": true
+    }
+   ]
+  },
+  "ppo:final_model": {
+   "summary": {
+    "episodes": 20,
+    "found_frac_mean": 0.43234126984126986,
+    "found_frac_ci95": [
+     0.3530729166666667,
+     0.5107217261904761
+    ],
+    "all_found_rate": 0.0,
+    "median_steps_to_all": null,
+    "coverage_mean": 0.04000000000000001,
+    "left_arena_rate": 1.0
+   },
+   "episodes": [
+    {
+     "victims": 7,
+     "found": 5,
+     "found_frac": 0.7142857142857143,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 4,
+     "found_frac": 0.5,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 4,
+     "found_frac": 0.5714285714285714,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 0,
+     "found_frac": 0.0,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 3,
+     "found_frac": 0.3333333333333333,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 6,
+     "found_frac": 0.6666666666666666,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 4,
+     "found_frac": 0.4444444444444444,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 3,
+     "found_frac": 0.42857142857142855,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 5,
+     "found_frac": 0.7142857142857143,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 3,
+     "found_frac": 0.3333333333333333,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 2,
+     "found_frac": 0.25,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 4,
+     "found_frac": 0.5,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 2,
+     "found_frac": 0.2222222222222222,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 5,
+     "found_frac": 0.5555555555555556,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 4,
+     "found_frac": 0.5714285714285714,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 7,
+     "found": 2,
+     "found_frac": 0.2857142857142857,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 3,
+     "found_frac": 0.375,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 2,
+     "found_frac": 0.25,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 9,
+     "found": 5,
+     "found_frac": 0.5555555555555556,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    },
+    {
+     "victims": 8,
+     "found": 3,
+     "found_frac": 0.375,
+     "all_found_step": null,
+     "coverage": 0.04,
+     "final_xy": [
+      422.40960693359375,
+      287.81341552734375
+     ],
+     "left_arena": true
+    }
+   ]
+  }
+ }
+}

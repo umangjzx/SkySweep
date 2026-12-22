@@ -1,0 +1,17 @@
+.env
+.venv-run/
+__pycache__/
+node_modules/
+dist/
+RL_TRAINING/results/*.tmp
+
+# added for publishing
+# intermediate training checkpoints (the 100k, 500k and final ones are kept and used by evaluate.py)
+RL_TRAINING/drone_models/search_drone_200000_steps.zip
+RL_TRAINING/drone_models/search_drone_300000_steps.zip
+RL_TRAINING/drone_models/search_drone_400000_steps.zip
+RL_TRAINING/drone_models/search_drone_600000_steps.zip
+RL_TRAINING/drone_models/search_drone_700000_steps.zip
+RL_TRAINING/drone_models/search_drone_800000_steps.zip
+RL_TRAINING/drone_models/search_drone_900000_steps.zip
+results/**/*.tmp
